@@ -1,0 +1,145 @@
+{
+  "theme": "light",
+  "mood": "inspirational, empowering, modern, youth-focused, dynamic",
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "font_weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700,
+      "black": 900
+    },
+    "rules": [
+      "Headings (Size > 32px) MUST use tight letter spacing: tracking-tight or tracking-tighter.",
+      "Overlines/Labels MUST be Uppercase + Tiny + Wide Spacing (tracking-[0.2em]).",
+      "Line Height: Tight (leading-none) for headers, Loose (leading-relaxed) for body."
+    ]
+  },
+  "colors": {
+    "primary": {
+      "name": "Cobalt Blue",
+      "hex": "#2563EB",
+      "usage": "Brand identity, primary buttons, major section backgrounds (with dark variants like #1E3A8A)"
+    },
+    "secondary": {
+      "name": "Sunflower Yellow",
+      "hex": "#F59E0B",
+      "usage": "Highlights, secondary actions, youth/energy accents, floating badges"
+    },
+    "accent": {
+      "name": "Coral Red",
+      "hex": "#EF4444",
+      "usage": "Urgent CTAs, notifications, error states, impact numbers"
+    },
+    "background": {
+      "name": "Warm Sand",
+      "hex": "#FAFAF9",
+      "usage": "Main app background. Never use pure white (#FFFFFF) for the main body."
+    },
+    "surface": {
+      "name": "Pure White",
+      "hex": "#FFFFFF",
+      "usage": "Card backgrounds, floating navigation (with glassmorphism)."
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": [
+      "Use layered ambient shadows. shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "Interactive cards: hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300"
+    ],
+    "glassmorphism": [
+      "Sticky headers and floating elements MUST use backdrop-blur-xl bg-white/70 with a delicate border-white/40."
+    ],
+    "3d_effects": [
+      "Hero Section: Use Framer Motion for a 3D tilt effect on floating imagery or cards.",
+      "Impact Counters: Use count-up animation combined with a scale-in 3D spring transition."
+    ]
+  },
+  "grids_and_layouts": {
+    "spacing": "Generous Spacing: Use p-12, p-16, p-24, p-32 for section padding. Containers with borders must have internal padding (p-6 or p-8).",
+    "bento_grid": "Use Mode A 'Tetris' grid for Programs Overview (grid-cols-1 md:grid-cols-8 lg:grid-cols-12, gap-8).",
+    "alignment": "Mobile-First: Always start with grid-cols-1. Left-align paragraphs. Asymmetry creates interest."
+  },
+  "motion_and_interactions": {
+    "hover_states": "ALWAYS explicitly set text color on hover. hover:bg-blue-700 hover:text-white.",
+    "page_transitions": "Fade and slight slide-up using Framer Motion.",
+    "scroll_animations": "Elements should stagger fade-in on scroll using Intersection Observer or Framer Motion variants."
+  },
+  "components": {
+    "buttons": "Pill-shaped (rounded-full) or large radius (rounded-xl). Heavy padding (px-8 py-4). Font weight medium or bold.",
+    "cards": "Subtle border (border-slate-200), pure white bg, soft large shadow on hover.",
+    "forms": "Use Shadcn Form components. Inputs should have generous padding, soft borders, focus:ring-2 focus:ring-blue-500.",
+    "timeline": "Programs timeline should be a vertical line with alternating left/right content blocks (or vertical stack on mobile), animated on scroll."
+  },
+  "media": {
+    "image_style": "High quality, bright, showcasing diverse African youth, learning, technology, and entrepreneurship.",
+    "image_urls": [
+      {
+        "category": "Logo",
+        "description": "WINDS Logo",
+        "url": "https://customer-assets.emergentagent.com/job_05b29174-c45c-494f-850d-9b4e85a6c427/artifacts/iiy0l1p5_logo.png"
+      },
+      {
+        "category": "Hero Background / Youth Empowerment",
+        "description": "Diverse female friends with laptop",
+        "url": "https://images.pexels.com/photos/4350202/pexels-photo-4350202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "category": "Training Areas - Tech Skills",
+        "description": "Young African man in green outfit holding laptop",
+        "url": "https://images.unsplash.com/photo-1652702954883-622efc786f70?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwzfHxhZnJpY2FuJTIweW91dGglMjB0ZWNofGVufDB8fHx8MTc3NDM4OTMzM3ww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "Training Areas - Vocational Skills",
+        "description": "Mentor guides young boys in carpentry workshop",
+        "url": "https://images.pexels.com/photos/16850257/pexels-photo-16850257.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "category": "Training Areas - Entrepreneurship",
+        "description": "Young African woman using smartphone at desk with laptop",
+        "url": "https://images.unsplash.com/photo-1758611972971-1c8b9c6d7822?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwyfHxhZnJpY2FuJTIwZW50cmVwcmVuZXVyJTIwbW9kZXJufGVufDB8fHx8MTc3NDM4OTM0M3ww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "Blog / Impact Stories / Testimonial",
+        "description": "Smiling modern African man",
+        "url": "https://images.unsplash.com/photo-1657448740120-001a2345ab81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHw0fHxhZnJpY2FuJTIwZW50cmVwcmVuZXVyJTIwbW9kZXJufGVufDB8fHx8MTc3NDM4OTM0M3ww&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install and use 'lucide-react' for icons. Do NOT use emojis as icons.",
+    "Install 'framer-motion' for 3D tilts, page transitions, scroll animations, and animated impact counters.",
+    "Implement Shadcn UI for structured components (Forms, Tables, Dialogs, Dashboards), but style them generously. Note: You have .js files, NOT .tsx files. Use standard JSX/JS imports.",
+    "For the Admin Dashboard: Ensure tight grid structure, subtle 1px borders, white background, high-contrast text.",
+    "For the public pages: Prioritize marketing layout rules (asymmetry, large typography, generous padding, scroll momentum).",
+    "All interactive and key informational elements MUST include a 'data-testid' attribute.",
+    "Use sonner for toasts notifications.",
+    "DO NOT use Inter font for headings. Use Outfit for headings and Manrope for body text.",
+    "Implement a transparent to solid sticky nav using Glassmorphism (backdrop-blur-xl bg-white/70). NEVER use a purely transparent navbar (#00000000) if content scrolls under it.",
+    "Admin Dashboard requires emergent Google Auth integration."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends.",
+    "Do not use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition (e.g., transition: all).",
+    "You MUST NOT center align the app container (.App { text-align: center; }).",
+    "Always use modern button styles (pill-shaped) with interaction animations & color relevant to the app style.",
+    "NEVER use AI assistant Emoji characters for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Components MUST use named exports, Pages MUST use default exports."
+  ],
+  "accessibility_and_testing": {
+    "contrast": "Ensure text meets APCA standards against backgrounds. Large text > 3:1 ratio.",
+    "testing_attributes": "Add data-testid to ALL interactive elements. Example: data-testid='apply-now-btn'."
+  }
+}
