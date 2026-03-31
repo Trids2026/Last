@@ -1,69 +1,94 @@
-# WINDS NGO Website - Product Requirements Document
+# WINDS NGO Application System - PRD
 
 ## Original Problem Statement
-Build a full-stack NGO website for WINDS (Winifred and Sophie Empowerment Initiatives). A modern, responsive platform with theme colors Blue, Red, Yellow. Features include multi-step application forms, admin dashboard with Google Auth, blog/impact stories, and contact integration.
+Modifications to WINDS NGO application system:
+1. Remove Video Option (Step 3) - hide/skip but keep code
+2. Admin to have access to all applicant inputs including uploaded documents and screening answers
+3. Connect windsempowerment@gmail.com Google Drive for admin document storage/download
+4. Add Photography to skill sets under tech skills
 
-## User Personas
-1. **Applicants**: Nigerian youth aged 18-35 seeking skills training
-2. **Administrators**: WINDS staff managing applications and content
-3. **Visitors**: Potential partners, sponsors, and general public
+## User Choices
+- Google Drive: Both upload and download functionality
+- Authentication: Emergent-managed Google OAuth
+- Admin Document Viewing: Both preview and download
+- Photography: Under tech skills alongside Graphics Design and UI/UX
 
-## Core Requirements
-- Homepage with hero, impact stats, programs overview, testimonials
-- About Us page with vision, mission, objectives
-- Programs page with 5-phase timeline
-- Training Areas (Tech Skills, Vocational, Entrepreneurship)
-- Multi-step application form with age validation (18-35)
-- Admin dashboard with Google OAuth authentication
-- Application management (view, filter, approve/reject, CSV export)
-- Blog/Impact stories page
-- Contact form with SendGrid email integration
-- WhatsApp integration (07311038572)
-- Contact email: windsempowerment@gmail.com
-
-## Technical Stack
-- **Frontend**: React, Tailwind CSS, Framer Motion, Shadcn UI
-- **Backend**: FastAPI, Python
+## Architecture
+- **Frontend**: React.js with Tailwind CSS
+- **Backend**: FastAPI (Python)
 - **Database**: MongoDB
-- **Auth**: Emergent Google OAuth
-- **Email**: SendGrid (configured, needs API key)
+- **Authentication**: Emergent-managed Google OAuth
+- **File Storage**: Emergent Object Storage + Google Drive integration
+- **Email**: SendGrid
 
-## What's Been Implemented (March 2026)
-✅ Full homepage with animated hero, stats, programs, testimonials, CTA
-✅ White header with navigation and blue Apply Now button
-✅ Blue, Red, Yellow theme throughout
-✅ About Us page with vision, mission, objectives
-✅ Programs page with 5-phase visual timeline
-✅ Training Areas page with all skill categories
-✅ Multi-step application form with validation
-✅ Contact page with form and WhatsApp integration
-✅ Blog/Impact page with default stories
-✅ Admin login page with Google OAuth
-✅ Admin dashboard with stats, application management
-✅ CSV export functionality
-✅ Application approval/rejection with email notifications
-✅ Backend API with all endpoints
-✅ MongoDB integration
+## What's Been Implemented (March 31, 2026)
 
-## P0 - Critical (Completed)
-- [x] Homepage
-- [x] Application form
-- [x] Admin authentication
-- [x] Application management
+### 1. Video Step Hidden
+- Step 3 (Video) removed from visible progress bar
+- Application now shows 5 steps: Personal Info → Documents → Screening → Motivation → Submit
+- Video code kept intact but skipped in navigation
+- Video link field still stored if provided
 
-## P1 - Important (Pending)
-- [ ] SendGrid API key configuration for live emails
-- [ ] Real blog content from admin
-- [ ] SEO meta tags optimization
+### 2. Enhanced Admin Dashboard
+- Application detail dialog now has 3 tabs:
+  - **Basic Info**: Personal details, motivation, video link (if any)
+  - **Documents**: View/Download uploaded documents (birth certificate, education cert, passport photo)
+  - **Screening**: View all 10 screening question answers with questions and responses
 
-## P2 - Nice to Have
-- [ ] Newsletter subscription emails
-- [ ] Analytics dashboard charts
-- [ ] AI chatbot for FAQs
-- [ ] Role-based access (Admin/Staff)
+### 3. Google Drive Integration
+- OAuth flow added for admin to connect Google Drive
+- Dashboard shows Drive connection status
+- Endpoints available:
+  - `/api/drive/connect` - Initiate OAuth
+  - `/api/drive/callback` - Handle OAuth callback
+  - `/api/drive/status` - Check connection status
+  - `/api/drive/upload/{file_id}` - Upload file to Drive
+  - `/api/drive/files` - List Drive files
+  - `/api/drive/download/{drive_id}` - Download from Drive
+
+### 4. Photography Skill Added
+- Added to skill options in application form
+- Added to admin filter dropdown
+- Positioned alongside Graphics Design and UI/UX (tech skills)
+
+### 5. Data Model Updates
+- Application model extended with:
+  - `documents`: Object with birth_certificate, education_certificate, passport_photo
+  - `screening_answers`: Array of {question_id, question, answer}
+  - `video_link`: Optional string
+
+## Core Requirements (Static)
+- Age validation: 18-35 years
+- Duplicate email prevention
+- File uploads: JPG, PNG, PDF (max 10MB)
+- 10 random screening questions per applicant
+- Admin-only access to applications/contacts
+
+## Prioritized Backlog
+
+### P0 (Critical)
+- ✅ Video step hidden
+- ✅ Photography skill added
+- ✅ Admin can view documents and screening answers
+
+### P1 (High)
+- ✅ Google Drive OAuth integration ready
+- ⏳ Google Drive credentials need to be configured (requires Google Cloud Console setup)
+
+### P2 (Medium)
+- Auto-sync documents to Google Drive on submission
+- Bulk document download for admin
 
 ## Next Tasks
-1. Add SendGrid API key for live email notifications
-2. Create actual blog content
-3. Add SEO meta tags
-4. Test full Google OAuth flow in production
+1. User needs to configure Google OAuth credentials in Google Cloud Console
+2. Add credentials to `/app/backend/.env`:
+   - GOOGLE_CLIENT_ID
+   - GOOGLE_CLIENT_SECRET
+3. Test Google Drive connection flow
+4. Consider adding bulk document operations for admin
+
+## Files Modified
+- `/app/frontend/src/pages/ApplicationPage.js` - Hidden video step, added photography, enhanced submission
+- `/app/frontend/src/pages/AdminDashboard.js` - Added tabbed detail view, Drive connection UI
+- `/app/backend/server.py` - Extended models, Google Drive endpoints
+- `/app/backend/.env` - Added Google Drive config placeholders
